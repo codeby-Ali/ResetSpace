@@ -1,0 +1,8 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Academic evaluation rubric (local only)
+Mini Project Rubrics-1.pdf

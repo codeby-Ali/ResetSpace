@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResetSpace</title>
+
+  <!-- Project & Evaluation Metadata -->
+  <meta name="description" content="ResetSpace - Mental Wellness & Ephemeral Worry Shredder Web Application">
+  <meta name="author" content="Syed Ali Taqvi">
+  <meta name="course" content="FSWD100">
+  <meta name="evaluation" content="1st Semester Mini Project 2026">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232e5a44'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='central' text-anchor='middle' font-size='56'%3E😇%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body data-rs-app="worry-shredder" data-storage="local" class="resetspace-app-body">
+
+  <!--  Top Ambient Soundbar & Guided Box Breathing Quick-Access  -->
+  <div class="rs-audiobar ambient-audio-toolbar" role="region">
+    <div class=" rs-audiobar-in toolbar-inner-container">
+      <div class="ab-status audio-status-indicator">
+        <div class="ab-dot status-live-dot" id="abDot"></div>
+        <div class="ab-txt status-label" id="abTxt">Soundscape: Muted</div>
+      </div>
+      <div class="ab-btns audio-actions-group">
+        <button type="button" id="abToggleBtn" class="ab-btn rs-btn-sm audio-play-btn" aria-pressed="false"
+          title="Toggle calming ambient white noise">
+          <svg class="ab-ico sound-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="abBtnLbl">Play Ambient Calm</span>
+        </button>
+        <button type="button" id="bxOpenBtn" class="ab-btn rs-btn-sm breathing-modal-btn" aria-haspopup="dialog"
+          title="Open 4-4-4-4 Box Breathing Guide">
+          <svg class="ab-ico breathing-icon" viewBox="0 0 24 24" width="14" height="14" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+          </svg>
+          <span>Box Breathing</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navigation header (sticky glassmorphism bar) -->
+  <header class="rs-hdr site-main-header" id="top">
+    <div class="rs-hdr-in rs-wrap header-container">
+      <div class="rs-brand brand-identity-block">
+        <a href="#top" class="rs-brand-a brand-home-link" aria-label="ResetSpace Home">
+          <span class="rs-logo brand-emblem-badge">😇</span>
+          <div class="rs-brand-txt brand-text-group">
+            <h1 class="rs-title brand-heading">ResetSpace</h1>
+            <p class="rs-tag brand-strapline">Take a deeep breath!! and calm ur mind</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="rs-nav primary-navigation" aria-label="Main Navigation">
+        <ul class="rs-nav-ul nav-links-list">
+          <li><a href="#bat-sec" class="rs-nav-a nav-anchor-link">Battery</a></li>
+          <li><a href="#shred-sec" class="rs-nav-a nav-anchor-link">Worry Shredder</a></li>
+          <li><a href="#act-sec" class="rs-nav-a nav-anchor-link">Micro-Actions</a></li>
+          <li><a href="#diary-sec" class="rs-nav-a nav-anchor-link">Personal Diary</a></li>
+          <li><a href="about.html" class="rs-nav-a nav-anchor-link" target="_blank" rel="noopener noreferrer">About
+              Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="rs-hdr-badge header-session-badge">
+        <span class="rs-greet status-greeting-pill" id="rsGreet">WELCOME !!</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Page -->
+  <section class="rs-hero hero-welcome-banner" aria-labelledby="heroMainHeading">
+    <div class="rs-wrap rs-hero-in hero-content-wrapper">
+      <span class="rs-kicker hero-eyebrow-tag">. YOUR PERSONAL SPACE . STAY CALM .</span>
+      <h2 class="rs-hero-h hero-headline-title" id="heroMainHeading">Dump ur Emotions<br><span
+          class="rs-serif-em highlight-serif">Return to your center.</span></h2>
+      <p class="rs-hero-p hero-lead-description">
+        Your personal space to slow down and either track your energy, clear your head or pick quick resets, and keep
+        things that make you feel good or worry you<br>Your wish, just log it here. 🫶🏻
+      </p>
+      <div class="rs-hero-cta hero-actions-row">
+        <a href="#bat-sec" class="rs-btn rs-btn-pri cta-primary-btn">Energy Lvl</a>
+        <a href="#shred-sec" class="rs-btn rs-btn-sec cta-secondary-btn">Flagship Feature</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="rs-main main-content-wrapper">
+    <!--
+      Section 1: Interactive Energy Battery Meter
+      Implemented with pointer events and keyboard accessibility (Arrow Up / Arrow Down in 5% steps)
+      across depleted (0-33%), measured (34-69%), and surplus (70-100%) thresholds.
+    -->
+    <section id="bat-sec" class="rs-sec rs-sec-bat battery-section-container" data-default-lvl="50"
+      aria-labelledby="batHeading">
+      <div class="rs-wrap section-content-bounds">
+        <div class="rs-sec-hd section-title-block">
+          <h2 id="batHeading" class="rs-sec-h section-main-title">Energy Battery Selector</h2>
+          <p class="rs-sec-sub section-lead-subtitle">Check where your mental battery is at right now—no guilt if you're
+            running low, just
+            practical tips for the level you're actually on.</p>
+        </div>
+
+        <div class="bat-grid battery-workbench-grid">
+          <!-- Battery Visual Widget Card -->
+          <div class="rs-card bat-card battery-meter-card">
+            <div class="bat-wrap battery-meter-frame">
+              <div class="bat-shell battery-outer-casing" id="batSlider" role="slider" aria-valuemin="0"
+                aria-valuemax="100" aria-valuenow="50" aria-label="Mental energy level slider" tabindex="0"
+                title="Drag up or down to adjust energy">
+                <div class="bat-cap battery-terminal-cap"></div>
+                <div class="bat-fill level-mid battery-liquid-fill" id="batFill" style="height: 50%;">
+                  <span class="bat-pct battery-percentage-readout" id="batPctTxt">50%</span>
+                </div>
+                <div class="bat-handle battery-slider-thumb" id="batDragHandle"><span
+                    class="bat-handle-pill handle-drag-badge">↕ DRAG</span></div>
+              </div>
+              <p class="bat-cap-lbl battery-status-caption" id="batCapLbl">Capacity: Pacing Steady</p>
+            </div>
+          </div>
+
+          <!-- Dynamic Advice Panel based on energy percentage -->
+          <div class="rs-card adv-card advice-display-card" id="advPanel">
+            <div class="adv-hd advice-card-header" id="advHd">
+              <div class="adv-hd-top advice-header-row">
+                <div class="adv-title-grp advice-level-meta">
+                  <span class="adv-pct-badge level-score-badge" id="advPctBadge">50%</span>
+                  <div class="adv-title-col level-name-column">
+                    <h3 id="advLvlTitle" class="adv-lvl-h advice-level-title">The Measured Rhythm</h3>
+                  </div>
+                </div>
+                <div class="adv-status advice-status-pill" id="advStatusPill">
+                  <span class="adv-dot status-indicator-dot"></span>
+                  <span id="advStatusTxt">Pacing Steady</span>
+                </div>
+              </div>
+              <div class="adv-motto-box motto-quote-wrapper">
+                <p id="advMotto" class="adv-motto motto-italic-text">"Progress through steady pacing, not burning
+                  through reserves."</p>
+              </div>
+            </div>
+
+            <div class="adv-body advice-action-columns" id="advBody">
+              <div class="adv-col adv-do action-column-positive">
+                <h4 class="adv-col-h column-title-do"><span class="adv-ico status-check-icon">✓</span><span>What to lean
+                    into:</span></h4>
+                <ul class="adv-ul advice-checklist" id="advFocusUl">
+                  <li>Select ONE essential priority and give it relaxed attention</li>
+                  <li>Take a mandatory 5-minute pause every 25 minutes of work</li>
+                  <li>Eat a nutritious, unhurried meal away from your desk</li>
+                  <li>Stand up and stretch your spine between tasks</li>
+                </ul>
+              </div>
+
+              <div class="adv-col adv-skip action-column-negative">
+                <h4 class="adv-col-h column-title-skip"><span class="adv-ico status-cross-icon">✕</span><span>Give
+                    yourself permission to skip:</span></h4>
+                <ul class="adv-ul advice-checklist" id="advSkipUl">
+                  <li>Multitasking with twenty open browser tabs</li>
+                  <li>Saying yes to new favors or spontaneous meetings</li>
+                  <li>Racing the clock to prove your efficiency</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="adv-ft advice-card-footer">
+              <div class="adv-note permission-slip-container">
+                <div class="adv-note-hd permission-slip-header">
+                  <span class="adv-seal seal-star-symbol">★</span>
+                  <span class="adv-note-lbl permission-heading-text">Quick Reminder:</span>
+                </div>
+                <p class="adv-note-p reminder-quote-paragraph" id="advNoteTxt">"You don't need to finish the whole
+                  puzzle today. Moving one piece
+                  into place is more than enough."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Section 2: The Worry Shredder (Flagship Feature)
+      - The user enters heavy thoughts or stressors onto the virtual slate.
+      - When clicked, script.js slices the virtual sheet into 18 CSS ribbons with
+        staggered drop keyframes, triggering procedural paper-crumple sound via Web Audio.
+      - Privacy guarantee: the text is wiped immediately from the DOM and state.
+        No cookies, no localStorage, no database persistence.
+    -->
+    <section id="shred-sec" class="rs-sec rs-sec-shred shredder-flagship-section" aria-labelledby="shredHeading">
+      <div class="rs-wrap section-content-bounds">
+        <div class="rs-sec-hd section-title-block">
+          <span class="rs-pill-tag rs-pill-gold flagship-badge-pill">★ Flagship Feature ★</span>
+          <h2 id="shredHeading" class="rs-sec-h section-main-title">The Worry Shredder</h2>
+          <p class="rs-sec-sub section-lead-subtitle">Got overthinking or random stress piling up? Type it on the sheet
+            below.<br>Once
+            shredded, nothing is saved to disk or localStorage.</p>
+        </div>
+
+        <div class="ws-box shredder-machine-frame">
+          <div class="rs-card ws-card shredder-chassis-card">
+            <div class="ws-topbar machine-intake-topbar">
+              <div class="ws-lamp indicator-lamp-wrapper">
+                <span class="ws-led ready lamp-status-bulb" id="wsLamp"></span>
+                <span class="ws-led-txt lamp-status-label" id="wsStatusTxt">Shredder Ready</span>
+              </div>
+              <div class="ws-slot paper-feed-slot">
+                <div class="ws-slot-lip slot-metal-lip"></div>
+              </div>
+            </div>
+
+            <div class="ws-stage shredding-active-stage" id="wsStage">
+              <!-- Active Paper Sheet to type thoughts -->
+              <div class="ws-paper notebook-page-paper" id="wsPaper">
+                <div class="ws-lines notepad-ruled-lines"></div>
+                <label for="worryTxt" class="sr-only visually-hidden-label">Write your thoughts or worries to be
+                  shredded</label>
+                <textarea id="worryTxt" class="ws-input worry-textarea-editor"
+                  placeholder="Type whatever is burdening u right now... Once shredded, this text is irreversibly destroyed from memory."
+                  rows="4" maxlength="600"></textarea>
+                <div class="ws-paper-ft paper-footer-bar">
+                  <span class="ws-chars character-counter-display" id="wsCharCnt">0 / 600 characters</span>
+                </div>
+              </div>
+
+              <!-- Chamber where shredded strip elements are dynamically injected -->
+              <div class="ws-chamber shredded-strips-chamber" id="wsChamber">
+                <div class="ws-ribbons paper-falling-ribbons" id="wsRibbons"></div>
+              </div>
+
+              <!-- Reassurance Card displayed post-shred -->
+              <div class="ws-done shred-completion-curtain" id="wsDoneCard" hidden aria-live="polite">
+                <div class="ws-done-ico checkmark-emblem-wrap">
+                  <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+                <h3 class="ws-done-h completion-heading">Shredded &amp; Gone</h3>
+                <p class="ws-done-q reassurance-quote-text" id="wsDoneQuote">"That weight has been reduced to dust. You
+                  are no longer required
+                  to carry it."</p>
+                <div class="ws-exhale breathing-prompt-row">
+                  <span class="ws-exhale-dot pulsating-breathe-dot"></span>
+                  <span>Exhale slowly... Its gone now !!</span>
+                </div>
+                <button type="button" class="rs-btn rs-btn-sec reload-shredder-btn" id="wsResetBtn">Shred More</button>
+              </div>
+            </div>
+
+            <div class="ws-btns machine-action-controls" id="wsBtns">
+              <button type="button" id="wsGoBtn" class="rs-btn rs-btn-dark rs-btn-lg trigger-shred-btn">
+                <svg class="icon action-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                </svg>
+                <span>Lighten my Mind</span>
+              </button>
+              <button type="button" id="wsClrBtn" class="rs-btn rs-btn-ghost reset-textarea-btn">Clear Slate</button>
+            </div>
+
+            <div class="ws-privacy-note security-guarantee-footer">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>More protected than FBI just jot it here and forget about it 💀</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Section 3: Micro-Action Habit Generator
+      Curated somatic grounding exercises (hydration, vagus nerve stimulation,
+      sensory checks) designed to perform in under 60 seconds.
+    -->
+    <section id="act-sec" class="rs-sec rs-sec-act habits-section-wrapper" aria-labelledby="actHeading">
+      <div class="rs-wrap section-content-bounds">
+        <div class="rs-sec-hd section-title-block">
+          <h2 id="actHeading" class="rs-sec-h section-main-title">Fun Action Generator</h2>
+          <p class="rs-sec-sub section-lead-subtitle">When nothing goes the way you planned and everything feels messy,
+            try one quick
+            30-second reset activity.</p>
+        </div>
+
+        <div class="ma-grid micro-actions-split-grid">
+          <!-- Interactive Random Action Card -->
+          <div class="rs-card ma-card interactive-habit-card" id="maCard">
+            <div class="ma-top habit-card-header">
+              <span class="ma-cat category-badge-pill" id="maCat">Physical Reset</span>
+              <span class="ma-dur duration-indicator">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="maDur">30 seconds</span>
+              </span>
+            </div>
+
+            <div class="ma-mid habit-card-content">
+              <div class="ma-ico habit-emoji-icon" id="maIco">💧</div>
+              <h3 class="ma-h habit-title-heading" id="maTitle">WATERR INTAKEE !!!</h3>
+              <p class="ma-p habit-instructions-text" id="maDesc">Pour yourself a cool glass of water. Take three
+                deliberate, slow swallows,
+                feeling the water drop flowing down your throat</p>
+              <div class="ma-tip neurological-rationale-box" id="maTip"><strong>Why it works:</strong> Swallowing
+                stimulates the vagus nerve and
+                helps shift your body out of fight-or-flight mode.</div>
+            </div>
+
+            <div class="ma-ft habit-card-footer">
+              <button type="button" class="rs-btn rs-btn-pri rs-btn-lg next-habit-button" id="maNextBtn">
+                <svg class="icon refresh-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Keep on playing this !!</span>
+              </button>
+              <button type="button" class="rs-btn rs-btn-ghost completion-counter-btn" id="maDoneBtn">
+                <svg class="icon check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>I DID IT 😇(<span id="maDoneCnt">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Educational Science Card -->
+          <div class="rs-card ma-why-card psychology-rationale-card">
+            <h3 class="ma-why-h psychology-title">Psychology behind this exercise</h3>
+            <p class="ma-why-p psychology-summary">Small physical interrupts snap your brain out of an overthinking loop
+              way faster than
+              just telling yourself to calm down.</p>
+            <ul class="ma-why-ul psychology-bullet-points">
+              <li><strong>Nervous System Reset:</strong> Physical cues tell your brain you are safe right now, lowering
+                stress tension.</li>
+              <li><strong>Under a Minute:</strong> No prep, no setup, and no long checklist—every card takes 15 to 45
+                seconds.</li>
+              <li><strong>No Pressure:</strong> Finishing even one small action gives you momentum back without draining
+                energy.</li>
+            </ul>
+            <div class="ma-why-q somatic-takeaway-quote">"You can't always overthink your way out of stress—sometimes
+              you just have to move,
+              breathe, or drink water."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Section 4: Personal Diary & Comfort Vault
+      LocalStorage implementation: Stores entries under 'resetspace_comfort_vault_v1'
+      Features custom validation to guard against empty strings or oversized notes.
+    -->
+    <section id="diary-sec" class="rs-sec rs-sec-diary vault-storage-section" aria-labelledby="diaryHeading">
+      <div class="rs-wrap section-content-bounds">
+        <div class="rs-sec-hd section-title-block">
+          <h2 id="diaryHeading" class="rs-sec-h section-main-title">Personal Diary &amp; Vault</h2>
+          <p class="rs-sec-sub section-lead-subtitle">Your private space to jot down thoughts, personal notes,
+            reminders, or secret
+            reflections. Everything stays saved locally in your browser.</p>
+        </div>
+
+        <div class="dv-grid diary-two-column-layout">
+          <!-- New Entry Logging Form -->
+          <div class="rs-card dv-form-card entry-editor-card">
+            <h3 class="dv-card-h editor-heading-title">Jot Down an Entry</h3>
+            <p class="dv-card-sub editor-subtext-guide">What's on your mind? Log a thought, feeling, or reminder , or
+              about ur crush 🤭🤫.
+            </p>
+
+            <form id="dvForm" class="dv-form diary-logging-form" novalidate>
+              <div class="f-grp form-input-group" id="dvTitleGrp">
+                <label for="dvTitle" class="f-lbl field-label-text">Entry Title <span
+                    class="f-req required-asterisk">*</span></label>
+                <input type="text" id="dvTitle" name="title" class="f-inp title-text-field"
+                  placeholder="e.g., Midnight thoughts, Today's win, Secret note" maxlength="50" required>
+                <span class="f-err validation-error-label" id="dvTitleErr"></span>
+              </div>
+
+              <div class="f-grp form-input-group" id="dvCatGrp">
+                <label for="dvCat" class="f-lbl field-label-text">Category / Mood <span
+                    class="f-req required-asterisk">*</span></label>
+                <select id="dvCat" name="category" class="f-sel category-select-dropdown" required>
+                  <option value="" disabled selected>Select category / mood...</option>
+                  <option value="Daily Reflection">Daily Reflection / Thoughts</option>
+                  <option value="Deep Feelings">Deep Feelings &amp; Venting</option>
+                  <option value="Goals &amp; To-Dos">Goals &amp; To-Dos</option>
+                  <option value="Gratitude">Gratitude &amp; Sweet Moments</option>
+                  <option value="Secret Note">Secret Crush</option>
+                  <option value="Calming Link">Calming Link / Music</option>
+                </select>
+                <span class="f-err validation-error-label" id="dvCatErr"></span>
+              </div>
+
+              <div class="f-grp form-input-group" id="dvNoteGrp">
+                <label for="dvNote" class="f-lbl field-label-text">Your Thoughts <span
+                    class="f-req required-asterisk">*</span></label>
+                <textarea id="dvNote" name="note" class="f-txt note-content-textarea" rows="4"
+                  placeholder="Pour your thoughts, notes, reflections, or paste a favorite calming link here..."
+                  maxlength="350" required></textarea>
+                <span class="f-err validation-error-label" id="dvNoteErr"></span>
+              </div>
+
+              <div class="f-btns form-buttons-row">
+                <button type="submit" class="rs-btn rs-btn-pri save-entry-btn" id="dvSaveBtn">
+                  <svg class="icon save-floppy-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                  <span>Save to Diary</span>
+                </button>
+                <button type="button" class="rs-btn rs-btn-ghost load-demo-entries-btn" id="dvSeedBtn">Load Sample
+                  Entries</button>
+              </div>
+
+              <div class="f-alert inline-submission-alert" id="dvAlert" role="alert" hidden></div>
+            </form>
+          </div>
+
+          <!-- Saved Entries Feed -->
+          <div class="rs-card dv-list-card saved-entries-card">
+            <div class="dv-list-hd entries-list-header">
+              <div class="dv-list-title-grp list-title-counter-wrap">
+                <h3 class="dv-card-h saved-list-title">Saved Diary Entries</h3>
+                <span class="dv-cnt total-count-pill" id="dvCntBadge">3 Entries Saved</span>
+              </div>
+              <button type="button" class="rs-btn rs-btn-ghost rs-btn-sm clear-vault-btn" id="dvClearAllBtn"
+                title="Clear all saved entries from localStorage">Clear All</button>
+            </div>
+
+            <div class="dv-items saved-cards-scroll-container" id="dvItems">
+              <article class="dv-item sample-entry-card" data-id="diary-entry-1">
+                <div class="dv-item-hd card-meta-header">
+                  <span class="dv-badge category-tag-badge">Daily Reflection</span>
+                </div>
+                <h4 class="dv-item-h entry-subject-title">Late Night Realization</h4>
+                <p class="dv-item-p entry-body-text">Sometimes you just have to log off and realize tomorrow is another
+                  fresh start. No
+                  need to overthink everything at 1 AM.</p>
+                <div class="dv-item-ft timestamp-footer"><span>Logged: Nov 26, 2026</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Box Breathing Interactive Modal (4s Inhale, 4s Hold, 4s Exhale, 4s Rest) -->
+  <dialog class="rs-dlg breathing-guide-dialog" id="bxModal" aria-labelledby="bxTitle">
+    <div class="rs-dlg-in dialog-inner-card">
+      <div class="rs-dlg-hd dialog-top-header">
+        <h3 id="bxTitle" class="rs-dlg-h dialog-title-text">Box Breathing</h3>
+        <button type="button" class="rs-dlg-x modal-dismiss-cross" id="bxCloseBtn"
+          aria-label="Close breathing guide">&times;</button>
+      </div>
+      <div class="rs-dlg-body dialog-scrollable-body">
+        <p class="rs-dlg-p breathing-instruction-sub">Follow the expanding circle.</p>
+        <div class="bx-ring-wrap circle-animation-container">
+          <div class="bx-ring paced-breathing-ring" id="bxRing">
+            <span class="bx-phase breathing-current-phase" id="bxPhase">Get Ready</span>
+            <span class="bx-sec breathing-remaining-time" id="bxTimer">4s</span>
+          </div>
+        </div>
+        <div class="bx-pills breathing-phases-tracker">
+          <span class="bx-pill active phase-step-pill" id="bxStep1">Inhale</span>
+          <span class="bx-pill phase-step-pill" id="bxStep2">HOLD</span>
+          <span class="bx-pill phase-step-pill" id="bxStep3">Exhale</span>
+          <span class="bx-pill phase-step-pill" id="bxStep4">REST</span>
+        </div>
+      </div>
+      <div class="rs-dlg-ft dialog-action-footer">
+        <button type="button" class="rs-btn rs-btn-sec finish-breathing-btn" id="bxDoneBtn">Done Breathing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!--
+    Rating & Evaluation Feedback Popup Modal
+    Triggered when user scrolls near footer or clicks 'Rate Website' in footer.
+    Stored in 'resetspace_community_reviews_v1' and rendered dynamically in about.html.
+  -->
+  <dialog class="rs-dlg rv-dlg rating-popup-dialog" id="rvModal" aria-labelledby="rvModalH">
+    <div class="rs-dlg-in dialog-inner-card">
+      <div class="rs-dlg-hd dialog-top-header">
+        <h3 id="rvModalH" class="rs-dlg-h dialog-title-text">⭐ Rate Your ResetSpace Pause</h3>
+        <button type="button" class="rs-dlg-x modal-dismiss-cross" id="rvCloseBtn"
+          aria-label="Close rating dialog">&times;</button>
+      </div>
+      <form id="rvForm" class="rv-form rating-submission-form">
+        <div class="rv-dlg-body dialog-scrollable-body">
+          <p class="rv-dlg-p rating-invitation-sub">Before you head out, drop a quick rating or thought for our Bennett
+            FSWD100 project page.
+          </p>
+
+          <div class="rv-star-box star-rating-selector-card">
+            <label class="rv-lbl rating-question-label">How Many Stars? <span
+                class="f-req required-asterisk">*</span></label>
+            <div class="rv-stars star-buttons-cluster" id="rvStars" role="radiogroup"
+              aria-label="Rating from 1 to 5 stars">
+              <button type="button" class="rv-star-btn active single-star-btn" data-rating="1"
+                aria-label="1 star">★</button>
+              <button type="button" class="rv-star-btn active single-star-btn" data-rating="2"
+                aria-label="2 stars">★</button>
+              <button type="button" class="rv-star-btn active single-star-btn" data-rating="3"
+                aria-label="3 stars">★</button>
+              <button type="button" class="rv-star-btn active single-star-btn" data-rating="4"
+                aria-label="4 stars">★</button>
+              <button type="button" class="rv-star-btn active single-star-btn" data-rating="5"
+                aria-label="5 stars">★</button>
+            </div>
+            <span class="rv-star-txt rating-meaning-indicator" id="rvStarTxt">5 Stars — Pure Sanctuary! 🫶🏻</span>
+            <input type="hidden" id="rvStarVal" value="5">
+          </div>
+
+          <div class="f-grp form-input-group">
+            <label for="rvNameInp" class="f-lbl field-label-text">Your Name or Nickname <span
+                class="f-req required-asterisk">*</span></label>
+            <input type="text" id="rvNameInp" class="f-inp reviewer-name-field" placeholder="e.g. Fellow Student"
+              required maxlength="32">
+            <span class="f-err-inline inline-error-message" id="rvNameErr" role="alert" style="display: none;">Please
+              enter your name.</span>
+          </div>
+
+          <div class="f-grp form-input-group">
+            <label for="rvCommentInp" class="f-lbl field-label-text">What Helped You Most? <span
+                class="f-opt optional-tag">(Optional)</span></label>
+            <textarea id="rvCommentInp" class="f-inp f-txt reviewer-feedback-field" rows="2" maxlength="220"
+              placeholder="Share what calmed your mind or a quick reflection..."></textarea>
+          </div>
+        </div>
+
+        <div class="rs-dlg-ft rv-dlg-ft dialog-action-footer">
+          <button type="button" class="rs-btn rs-btn-ghost dismiss-review-btn" id="rvLaterBtn">Maybe Later</button>
+          <button type="submit" class="rs-btn rs-btn-pri submit-review-btn" id="rvSendBtn">Submit Review ⭐</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Site Footer -->
+  <footer class="rs-ftr sanctuary-site-footer">
+    <div class="rs-wrap rs-ftr-in footer-grid-container">
+      <div class="rs-ftr-brand footer-brand-column">
+        <span class="rs-ftr-h footer-brand-heading">ResetSpace</span>
+        <p class="rs-ftr-p footer-brand-quote">Check your mental battery, Shred your stress, Save what u feel is
+          worthy... Your personal
+          space🫶🏻🫶🏻</p>
+      </div>
+      <div class="rs-ftr-nav footer-navigation-column">
+        <a href="#bat-sec" class="footer-anchor-link">Energy Battery</a>
+        <a href="#shred-sec" class="footer-anchor-link">Worry Shredder</a>
+        <a href="#act-sec" class="footer-anchor-link">Micro-Actions</a>
+        <a href="#diary-sec" class="footer-anchor-link">Personal Diary</a>
+        <a href="about.html" class="footer-anchor-link" target="_blank" rel="noopener noreferrer">About Us</a>
+        <button type="button" class="rs-ftr-btn trigger-rating-link" id="rvOpenBtn">⭐ Rate Website</button>
+        <a href="#top" class="rs-top-link back-to-top-link">↑ Back to Top</a>
+      </div>
+    </div>
+    <div class="rs-ftr-bot rs-wrap footer-legal-bar">
+      <h4 class="team-credits-line">Built by Syed Ali Taqvi</h4>
+      <h5 class="university-copyright">Bennett University © 2026</h5>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

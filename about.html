@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="About ResetSpace - A zero-pressure mental wellness and worry shredder web application built by Syed Ali Taqvi.">
+  <title>About the Founder | ResetSpace</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232e5a44'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='central' text-anchor='middle' font-size='56'%3E😇%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body data-rs-page="about">
+
+  <aside class="rs-audiobar" aria-label="Audio Controls">
+    <div class="rs-audiobar-in">
+      <div class="ab-status">
+        <span class="ab-dot" id="abDot"></span>
+        <span class="ab-txt" id="abTxt">Soundscape: Muted</span>
+      </div>
+      <div class="ab-btns">
+        <button type="button" id="abToggleBtn" class="ab-btn rs-btn-sm" aria-pressed="false">
+          <svg class="ab-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="abBtnLbl">Play Ambient Calm</span>
+        </button>
+        <button type="button" id="bxOpenBtn" class="ab-btn rs-btn-sm" aria-haspopup="dialog">
+          <svg class="ab-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+          </svg>
+          <span>Box Breathing</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="rs-hdr" id="top">
+    <div class="rs-hdr-in rs-wrap">
+      <div class="rs-brand">
+        <a href="index.html" class="rs-brand-a" aria-label="ResetSpace Home">
+          <span class="rs-logo">😇</span>
+          <div class="rs-brand-txt">
+            <h1 class="rs-title">ResetSpace</h1>
+            <p class="rs-tag">Take a deeeeep breath!! and calm ur mind</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="rs-nav">
+        <ul class="rs-nav-ul">
+          <li><a href="index.html" class="rs-nav-a">← Return to App</a></li>
+          <li><a href="about.html" class="rs-nav-a active">About Founder</a></li>
+        </ul>
+      </nav>
+
+      <div class="rs-hdr-badge">
+        <span class="rs-greet">About the Legend 👑</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="rs-main">
+    <section class="rs-sec fnd-sec">
+      <div class="rs-wrap">
+
+        <div class="rs-card fnd-hero">
+          <div class="fnd-av-wrap">
+            <div class="fnd-av-glow"></div>
+            <div class="fnd-av-circle">
+              <img src="pfp.jpg" alt="Syed Ali Taqvi - Founder" class="fnd-av-img" id="fndPfp"
+                onerror="if (this.src.endsWith('pfp.jpg')) { this.src = 'pfp.png'; } else if (this.src.endsWith('pfp.png')) { this.src = 'pfp.jpeg'; } else { this.style.display = 'none'; document.getElementById('fndFallback').style.display = 'block'; }">
+              <span class="fnd-av-emoji" id="fndFallback" style="display: none;">😇</span>
+            </div>
+            <span class="fnd-pill">Founder &amp; Creator</span>
+          </div>
+
+          <div class="fnd-info">
+            <span class="rs-kicker">The Mind Behind ResetSpace</span>
+            <h2 class="fnd-name">Hey, I'm Syed Ali Taqvi 👋</h2>
+            <p class="fnd-quote">
+              "I built ResetSpace because most apps constantly ask for more clicks, streaks, and urgency. I wanted a
+              quiet page where you can drop heavy thoughts and leave feeling a bit lighter."
+            </p>
+            <div class="fnd-tags">
+              <span class="fnd-tag">Bennett University</span>
+              <span class="fnd-tag">1st Sem FSWD100 Project</span>
+              <span class="fnd-tag">Frontend &amp; UI Design</span>
+              <span class="fnd-tag">Mental Wellness Tech</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fnd-grid">
+          <div class="rs-card fnd-card">
+            <div class="fnd-card-hd">
+              <span class="fnd-ico">🌱</span>
+              <h3 class="fnd-card-h">Why I Started This</h3>
+            </div>
+            <p class="fnd-p">
+              As a first-year college student, juggling assignments, lectures, code bugs, and daily expectations made me
+              realize how fast screen fatigue and stress pile up.
+            </p>
+            <p class="fnd-p">
+              Most productivity apps try to fix you with more to-do lists and streaks. I wanted the opposite: a space
+              with <strong>zero pressure</strong>, zero tracking, and local-only storage where running at 10% energy is
+              completely okay.
+            </p>
+          </div>
+
+          <div class="rs-card fnd-card fnd-team-card" id="fndTeamCard">
+            <div class="fnd-card-hd">
+              <span class="fnd-ico">🛠️</span>
+              <h3 class="fnd-card-h">Creator &amp; Architecture</h3>
+            </div>
+            <p class="fnd-p">
+              Designed and engineered solo by <strong>Syed Ali Taqvi</strong> using pure Semantic HTML5, Modern CSS3,
+              and Modular Vanilla JavaScript.
+            </p>
+            <div class="tm-list">
+              <div class="tm-row tm-lead">
+                <div class="tm-av tm-av-emoji">👨‍💻</div>
+                <div class="tm-info">
+                  <h4 class="tm-name">Syed Ali Taqvi <span class="tm-role-tag">Solo Creator &amp; Developer</span></h4>
+                  <p class="tm-desc">Concept, UI/UX Design, Modular JS Architecture &amp; Web Audio Synthesis</p>
+                </div>
+              </div>
+              <div class="tm-row">
+                <div class="tm-av tm-av-emoji">🔒</div>
+                <div class="tm-info">
+                  <h4 class="tm-name">Zero-Trace Privacy <span class="tm-role-tag tm-role-sub">Client-Side Only</span></h4>
+                  <p class="tm-desc">Shredded thoughts are wiped from DOM &amp; memory; diary notes stay in localStorage</p>
+                </div>
+              </div>
+              <div class="tm-row">
+                <div class="tm-av tm-av-emoji">🎧</div>
+                <div class="tm-info">
+                  <h4 class="tm-name">Offline Sound Engine <span class="tm-role-tag tm-role-sub">Web Audio API</span></h4>
+                  <p class="tm-desc">Real-time rain soundscape, shredder crinkle &amp; chimes with zero audio files</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-card fnd-card rv-sec-card" id="rvBlock">
+          <div class="rv-hd">
+            <div class="rv-hd-left">
+              <span class="fnd-ico">⭐</span>
+              <div>
+                <h3 class="fnd-card-h">Ratings &amp; Reviews</h3>
+                <p class="fnd-p">Notes and ratings saved by visitors and classmates.</p>
+              </div>
+            </div>
+            <div class="rv-summary">
+              <div class="rv-avg-row">
+                <span class="rv-avg-num" id="rvAvgScore">4.7</span>
+                <span class="rv-avg-stars">★★★★★</span>
+              </div>
+              <span class="rv-cnt" id="rvCountLbl">3 Reflections</span>
+            </div>
+          </div>
+
+          <div class="rv-car-wrap">
+            <div class="rv-car-bar">
+              <span class="rv-car-hint">Swipe or use arrows to read reflections</span>
+              <div class="rv-car-nav">
+                <button type="button" class="rv-arrow" id="rvPrevBtn" aria-label="Previous review">←</button>
+                <button type="button" class="rv-arrow" id="rvNextBtn" aria-label="Next review">→</button>
+              </div>
+            </div>
+
+            <!-- hydrated with localStorage reviews on DOMContentLoaded -->
+            <div class="rv-track" id="rvTrack" tabindex="0">
+              <article class="rv-card" data-index="0">
+                <div class="rv-card-top">
+                  <div class="rv-author-grp">
+                    <div class="rv-av">😇</div>
+                    <div class="rv-author-meta">
+                      <h4 class="rv-author-name">Aarav Sharma <span class="rv-demo-tag">[Sample]</span></h4>
+                      <span class="rv-date">26 Nov 2026</span>
+                    </div>
+                  </div>
+                  <div class="rv-card-stars">★★★★★</div>
+                </div>
+                <blockquote class="rv-quote">"The Worry Shredder paper animation and crinkle audio are therapeutic. Felt
+                  instantly lighter after a chaotic lab!"</blockquote>
+              </article>
+            </div>
+
+            <div class="rv-dots" id="rvDots"></div>
+          </div>
+        </div>
+
+        <div class="rs-card fnd-cta">
+          <div class="fnd-cta-in">
+            <div class="fnd-cta-txt">
+              <h3 class="fnd-cta-h">Let's Connect</h3>
+              <p class="fnd-cta-p">Built for our first-semester Web Development evaluation at Bennett University.
+                Feedback and ideas are always welcome.</p>
+            </div>
+            <div class="fnd-cta-btn">
+              <a href="index.html" class="rs-btn rs-btn-pri rs-btn-lg">Launch ResetSpace App</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <dialog class="rs-dlg" id="bxModal">
+    <div class="rs-dlg-in">
+      <div class="rs-dlg-hd">
+        <h3 id="bxTitle" class="rs-dlg-h">4-4-4-4 Box Breathing</h3>
+        <button type="button" class="rs-dlg-x" id="bxCloseBtn" aria-label="Close box breathing guide">&times;</button>
+      </div>
+      <div class="rs-dlg-body">
+        <p class="rs-dlg-p">Follow the expanding circle to steady your breathing.</p>
+        <div class="bx-ring-wrap">
+          <div class="bx-ring" id="bxRing">
+            <span class="bx-phase" id="bxPhase">Get Ready</span>
+            <span class="bx-sec" id="bxTimer">4s</span>
+          </div>
+        </div>
+        <div class="bx-pills">
+          <span class="bx-pill active" id="bxStep1">Inhale</span>
+          <span class="bx-pill" id="bxStep2">Hold</span>
+          <span class="bx-pill" id="bxStep3">Exhale</span>
+          <span class="bx-pill" id="bxStep4">Rest</span>
+        </div>
+      </div>
+      <div class="rs-dlg-ft">
+        <button type="button" class="rs-btn rs-btn-sec" id="bxDoneBtn">Done Breathing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rs-ftr">
+    <div class="rs-wrap rs-ftr-in">
+      <div class="rs-ftr-brand">
+        <span class="rs-ftr-h">ResetSpace</span>
+        <p class="rs-ftr-p">Check your mental battery, Shred your stress, Save what u feel is worthy... Your personal
+          space🫶🏻🫶🏻</p>
+      </div>
+      <div class="rs-ftr-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#bat-sec">Energy Battery</a>
+        <a href="index.html#shred-sec">Worry Shredder</a>
+        <a href="index.html#act-sec">Micro-Actions</a>
+        <a href="index.html#diary-sec">Personal Diary</a>
+        <a href="#top" class="rs-top-link">↑ Back to Top</a>
+      </div>
+    </div>
+    <div class="rs-ftr-bot rs-wrap">
+      <small>© ResetSpace. Local-only browser storage, no analytics or tracking scripts.</small>
+      <h4>Built by Syed Ali Taqvi</h4>
+      <h5>Bennett University © 2026</h5>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
